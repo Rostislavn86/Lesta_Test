@@ -13,6 +13,8 @@ public class Character
     public string className { get; private set; } 
     public Weapon equippedWeapon { get; private set; }
 
+    public int level;
+
     public Character(string name)
     {
         this.name = name;
@@ -20,6 +22,7 @@ public class Character
         this.agility = 10;
         this.endurance = 10;
         this.className = string.Empty; // Изначально класс не задан
+        this.level = 1;//При создании уровень равен 1
     }
 
     /// <summary>
@@ -50,7 +53,7 @@ public class Character
 
         if (this.className == "Разбойник") 
         {
-            this.equippedWeapon = weaponStorage.GetAxe();
+            this.equippedWeapon = weaponStorage.GetClub();
         }
     }
 

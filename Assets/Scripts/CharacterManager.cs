@@ -13,15 +13,21 @@ public class CharacterManager : MonoBehaviour
         CharacterClass barbarian = new CharacterClass("Варвар", "Дикий и мощный воин.");
 
         // Устанавливаем класс персонажу
-        myCharacter.SetClass(rogue);
+        //myCharacter.SetClass(rogue);
+
+        // Создаем хранилище оружия
+        WeaponStorage weaponStorage = new WeaponStorage();
+        //myCharacter.EquipWeapon(weaponStorage.GetAxe());
+
+        // Устанавливаем класс через класс хранилище персонажей
+        CharacterClassStorage classStorage = new CharacterClassStorage();
+        myCharacter.SetClass(classStorage.GetRogue());
 
         // Экипируем оружие
         Weapon sword = new Weapon("Меч", 25, "рубящий");
         //myCharacter.EquipWeapon(sword);
 
-        // Создаем хранилище оружия
-        WeaponStorage weaponStorage = new WeaponStorage();
-        //myCharacter.EquipWeapon(weaponStorage.GetAxe());
+
 
         // Прокачиваем параметры
         myCharacter.LevelUp("strength", 5);

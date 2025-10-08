@@ -1,9 +1,4 @@
-// 04.10.2025 AI-Tag
-// This was created with the help of Assistant, a Unity Artificial Intelligence product.
-
-using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.TextCore.Text;
 
 public class CharacterManager : MonoBehaviour
 {
@@ -17,40 +12,25 @@ public class CharacterManager : MonoBehaviour
         CharacterClass warrior = new CharacterClass("Воин", "Сильный и выносливый боец.");
         CharacterClass barbarian = new CharacterClass("Варвар", "Дикий и мощный воин.");
 
-        // Добавляем классы персонажу
-        myCharacter.AddClass(rogue);
-        myCharacter.AddClass(warrior);
-
-        // Создаем оружие
-        Weapon sword = new Weapon("Меч", 25);
+        // Устанавливаем класс персонажу
+        myCharacter.SetClass(rogue);
 
         // Экипируем оружие
-        myCharacter.EquipWeapon(sword);
-        
+        Weapon sword = new Weapon("Меч", 25, "рубящий");
+        //myCharacter.EquipWeapon(sword);
+
+        // Создаем хранилище оружия
+        WeaponStorage weaponStorage = new WeaponStorage();
+        //myCharacter.EquipWeapon(weaponStorage.GetAxe());
+
         // Прокачиваем параметры
         myCharacter.LevelUp("strength", 5);
         myCharacter.LevelUp("agility", 3);
 
-        //получаем последний вызываемый класс  
-        CharacterClass lastAddedClass = myCharacter.GetLastAddedClass();
-        GetLastAddedClass(lastAddedClass);
+        
 
-        Debug.Log($"Персонаж {myCharacter.Name} имеет силу {myCharacter.Strength}, ловкость {myCharacter.Agility}, выносливость {myCharacter.Endurance}.");
+        // Выводим информацию в консоль
+        Debug.Log($"Персонаж {myCharacter.name} имеет класс {myCharacter.className}, силу {myCharacter.strength}, ловкость {myCharacter.agility}, выносливость {myCharacter.endurance}.");
+        Debug.Log("Оружие персонажа" + myCharacter.equippedWeapon.name);
     }
-
-    // Выводим информацию о последнем добавленном классе
-    public void GetLastAddedClass(CharacterClass lastAddedClass)
-    {
-
-        if (lastAddedClass != null)
-        {
-            Debug.Log($"Последний добавленный класс: {lastAddedClass.ClassName} - {lastAddedClass.Description}");
-        }
-        else
-        {
-            Debug.Log("У персонажа пока нет классов.");
-        }
-
-    }
-
 }

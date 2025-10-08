@@ -1,53 +1,37 @@
-// 04.10.2025 AI-Tag
-// This was created with the help of Assistant, a Unity Artificial Intelligence product.
-
-using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
+using UnityEngine.TextCore.Text;
 
 /// <summary>
 /// Основной класс персонажа, содержащий базовые параметры.
 /// </summary>
 public class Character
 {
-    public string Name { get; set; }
-    public int Strength { get; set; }
-    public int Agility { get; set; }
-    public int Endurance { get; set; }
-    public List<CharacterClass> Classes { get; private set; }
-    public Weapon EquippedWeapon { get; private set; }
+    public string name { get; set; }
+    public int strength { get; set; }
+    public int agility { get; set; }
+    public int endurance { get; set; }
+    public string className { get; private set; } 
+    public Weapon equippedWeapon { get; private set; }
 
     public Character(string name)
     {
-        Name = name;
-        Strength = 10;
-        Agility = 10;
-        Endurance = 10;
-        Classes = new List<CharacterClass>();
+        this.name = name;
+        this.strength = 10;
+        this.agility = 10;
+        this.endurance = 10;
+        this.className = string.Empty; // Изначально класс не задан
     }
 
     /// <summary>
-    /// Добавить новый класс персонажу (мультикласс).
+    /// Установить класс персонажа.
     /// </summary>
-    public void AddClass(CharacterClass characterClass)
+    public void SetClass(CharacterClass characterClass)
     {
-        if (!Classes.Contains(characterClass))
-        {
-            Classes.Add(characterClass);
-            Debug.Log($"{Name} теперь имеет класс {characterClass.ClassName}");
-        }
-    }
-
-    /// <summary>
-    /// Получить последний добавленный класс персонажа.
-    /// </summary>
-    public CharacterClass GetLastAddedClass()
-    {
-        if (Classes.Count > 0)
-        {
-            return Classes[Classes.Count - 1];
-        }
-        return null; // Если классов нет, возвращаем null
+        //выбираем стартоый класс персонажа
+        this.className = characterClass.className;
+        //и тут же его экепируем начальным оружием
+        EquipStartWeapon();
+        Debug.Log($"{this.name} теперь имеет класс {this.className}");
     }
 
     /// <summary>
@@ -55,8 +39,19 @@ public class Character
     /// </summary>
     public void EquipWeapon(Weapon weapon)
     {
-        EquippedWeapon = weapon;
-        Debug.Log($"{Name} экипировал {weapon.Name}");
+        equippedWeapon = weapon;
+       Debug.Log($"{this.name} экипировал {weapon.name}");
+    }
+
+    //Экипировать начальное оружие
+    public void EquipStartWeapon()
+    {
+        WeaponStorage weaponStorage = new WeaponStorage();
+
+        if (this.className == "Разбойник") 
+        {
+            this.equippedWeapon = weaponStorage.GetAxe();
+        }
     }
 
     /// <summary>
@@ -67,18 +62,18 @@ public class Character
         switch (attribute.ToLower())
         {
             case "strength":
-                Strength += amount;
+                this.strength += amount;
                 break;
             case "agility":
-                Agility += amount;
+                this.agility += amount;
                 break;
             case "endurance":
-                Endurance += amount;
+                this.endurance += amount;
                 break;
             default:
                 Debug.LogWarning("Неизвестный параметр для прокачки.");
                 break;
         }
-        Debug.Log($"{Name} прокачал {attribute} на {amount}.");
+        Debug.Log($"{this.name} прокачал {attribute} на {amount}.");
     }
 }

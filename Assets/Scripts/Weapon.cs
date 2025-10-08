@@ -1,6 +1,3 @@
-// 04.10.2025 AI-Tag
-// This was created with the help of Assistant, a Unity Artificial Intelligence product.
-
 using UnityEngine;
 
 /// <summary>
@@ -8,12 +5,15 @@ using UnityEngine;
 /// </summary>
 public class Weapon
 {
-    public string Name { get; private set; }
-    public int Damage { get; private set; }
+    public string name { get; private set; }
+    public int damage { get; private set; }
 
-    public Weapon(string name, int damage)
+    public string typeOfDamage;
+
+    public Weapon(string name, int damage,string typeOfDamage)
     {
-        Name = name;
-        Damage = damage;
+        this.name = name;
+        this.damage = damage;
+        this.typeOfDamage = typeOfDamage;
     }
 }

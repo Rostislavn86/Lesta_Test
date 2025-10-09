@@ -1,9 +1,3 @@
-// 08.10.2025 AI-Tag
-// This was created with the help of Assistant, a Unity Artificial Intelligence product.
-
-// 08.10.2025 AI-Tag
-// This was created with the help of Assistant, a Unity Artificial Intelligence product.
-
 /// <summary>
 ///  ласс дл€ хранени€ экземпл€ров классов персонажей.
 /// </summary>

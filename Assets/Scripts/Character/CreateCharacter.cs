@@ -1,3 +1,5 @@
+//Проверочный класс 
+
 using UnityEngine;
 
 public class CharacterManager : MonoBehaviour
@@ -33,10 +35,32 @@ public class CharacterManager : MonoBehaviour
         myCharacter.LevelUp("strength", 5);
         myCharacter.LevelUp("agility", 3);
 
-        
+
 
         // Выводим информацию в консоль
         Debug.Log($"Персонаж {myCharacter.name} имеет класс {myCharacter.className}, силу {myCharacter.strength}, ловкость {myCharacter.agility}, выносливость {myCharacter.endurance}.");
         Debug.Log("Оружие персонажа" + myCharacter.equippedWeapon.name);
+
+        // 09.10.2025 AI-Tag
+        // This was created with the help of Assistant, a Unity Artificial Intelligence product.
+
+        // 08.10.2025 AI-Tag
+        // This was created with the help of Assistant, a Unity Artificial Intelligence product.
+
+        
+
+
+
+        // Создаем хранилище врагов
+        EnemyStorage enemyStorage = new EnemyStorage();
+
+        // Получаем экземпляры врагов
+        Enemy goblin = enemyStorage.GetGoblin();
+        Enemy skeleton = enemyStorage.GetSkeleton();
+
+        // Выводим информацию о врагах
+        Debug.Log($"Враг: {goblin.Name}, Здоровье: {goblin.Health}, Урон Оружия: {goblin.WeaponDamage}, Награда: {goblin.Reward}");
+        Debug.Log($"Враг: {skeleton.Name}, Здоровье: {skeleton.Health}, Урон Оружия: {skeleton.WeaponDamage}, Особенности: {skeleton.SpecialFeatures}, Награда: {skeleton.Reward}");
+
     }
 }

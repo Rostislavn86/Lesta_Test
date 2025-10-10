@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Xml.Linq;
 using UnityEngine;
 using UnityEngine.TextCore.Text;
 
@@ -15,6 +17,10 @@ public class Character
 
     public int level;
 
+
+    // Ќовый список дл€ хранени€ нескольких классов
+    public List<CharacterClass> Classes { get; private set; }
+
     public Character(string name)
     {
         this.name = name;
@@ -23,7 +29,29 @@ public class Character
         this.endurance = 10;
         this.className = string.Empty; // »значально класс не задан
         this.level = 1;//ѕри создании уровень равен 1
+
+        Classes = new List<CharacterClass>(); // »нициализаци€ списка классов
+
     }
+
+
+    /// <summary>
+    /// ƒобавить новый класс персонажу.
+    /// </summary>
+    public void AddClass(CharacterClass characterClass)
+    {
+        if (!Classes.Contains(characterClass))
+        {
+            Classes.Add(characterClass);
+            Debug.Log($"{name} получил класс {characterClass.className}.");
+        }
+        else
+        {
+            Debug.Log($"{name} уже имеет класс {characterClass.className}.");
+        }
+    }
+
+
 
     /// <summary>
     /// ”становить класс персонажа.

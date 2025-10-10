@@ -47,10 +47,6 @@ public class CharacterManager : MonoBehaviour
         // 08.10.2025 AI-Tag
         // This was created with the help of Assistant, a Unity Artificial Intelligence product.
 
-        
-
-
-
         // Создаем хранилище врагов
         EnemyStorage enemyStorage = new EnemyStorage();
 
@@ -61,6 +57,22 @@ public class CharacterManager : MonoBehaviour
         // Выводим информацию о врагах
         Debug.Log($"Враг: {goblin.Name}, Здоровье: {goblin.Health}, Урон Оружия: {goblin.WeaponDamage}, Награда: {goblin.Reward}");
         Debug.Log($"Враг: {skeleton.Name}, Здоровье: {skeleton.Health}, Урон Оружия: {skeleton.WeaponDamage}, Особенности: {skeleton.SpecialFeatures}, Награда: {skeleton.Reward}");
+
+        //---------------------------------
+        // Создаем хранилище классов
+        //CharacterClassStorage classStorage = new CharacterClassStorage();
+
+        // Создаем персонажа
+        Character hero = new Character("Герой");
+
+        // Добавляем классы персонажу
+        hero.AddClass(classStorage.GetWarrior());
+        hero.AddClass(classStorage.GetRogue());
+
+
+
+        // Пробуем добавить уже существующий класс
+        hero.AddClass(classStorage.GetWarrior());
 
     }
 }

@@ -1,3 +1,7 @@
+using System.Collections.Generic;
+
+using System.Threading;
+
 /// <summary>
 /// Класс для хранения экземпляров классов персонажей.
 /// </summary>
@@ -7,6 +11,15 @@ public class CharacterClassStorage
     private CharacterClass rogue = new CharacterClass("Разбойник", "Мастер скрытности и ловкости.");
     private CharacterClass warrior = new CharacterClass("Воин", "Сильный и выносливый боец.");
     private CharacterClass barbarian = new CharacterClass("Варвар", "Дикий и мощный воин.");
+
+    //Добавим метод для получения всех доступных классов, чтобы можно было легко работать с ними при создании мультиклассов.
+    /// <summary>
+    /// Получить список всех доступных классов.
+    /// </summary>
+    public List<CharacterClass> GetAllClasses()
+    {
+        return new List<CharacterClass> { warrior, rogue, barbarian };
+    }
 
     /// <summary>
     /// Получить экземпляр класса "Разбойник".
